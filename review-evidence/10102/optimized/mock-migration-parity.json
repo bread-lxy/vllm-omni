@@ -1,0 +1,7 @@
+{
+  "comparison": "4303f82943006a06791f926c67ecf8966ae5b5f0",
+  "unchanged_logic_after_fixture_substitution": {
+    "tests/entrypoints/openai_api/test_serving_capabilities.py": true,
+    "tests/diffusion/test_startup_serving_metadata.py": true
+  }
+}

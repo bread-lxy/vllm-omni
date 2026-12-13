@@ -1,0 +1,766 @@
+[
+  {
+    "method": "GET",
+    "path": "/v1/omni/capabilities",
+    "status": 200,
+    "request_fields": {},
+    "response": {
+      "object": "omni.capabilities",
+      "schema_version": 1,
+      "observed_at": "2026-12-13T06:59:00.037730Z",
+      "models": [
+        {
+          "id": "Qwen/Qwen-Image",
+          "stage_ids": [],
+          "operations": {
+            "chat": {
+              "support": "supported",
+              "exposure": "disabled",
+              "reason_code": "endpoint_disabled",
+              "profiles": [
+                {
+                  "id": "text_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "image_response",
+                  "support": "supported",
+                  "required_inputs": [
+                    "text"
+                  ],
+                  "outputs": [
+                    "image"
+                  ],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled",
+                      "request": {
+                        "inputs": {
+                          "text": {
+                            "support": "supported",
+                            "min_count": 1
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {}
+                      }
+                    }
+                  ],
+                  "reason_code": "model_declared",
+                  "constraints": {},
+                  "request": {
+                    "inputs": {
+                      "text": {
+                        "support": "supported",
+                        "min_count": 1
+                      }
+                    },
+                    "required_any_of": [],
+                    "parameters": {}
+                  }
+                },
+                {
+                  "id": "audio_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unknown",
+                "scope": "worker",
+                "observed_at": "2026-12-13T06:59:00.037730Z"
+              }
+            },
+            "image_generation": {
+              "support": "supported",
+              "exposure": "enabled",
+              "reason_code": "model_declared",
+              "profiles": [
+                {
+                  "id": "text_to_image",
+                  "support": "supported",
+                  "required_inputs": [
+                    "text"
+                  ],
+                  "outputs": [
+                    "image"
+                  ],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/images/generations",
+                      "exposure": "enabled",
+                      "request": {
+                        "inputs": {
+                          "text": {
+                            "support": "supported",
+                            "min_count": 1
+                          },
+                          "image": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "mask_image": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "reference_image": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "output_format": {
+                            "support": "supported",
+                            "type": "string"
+                          }
+                        },
+                        "max_output_pixels": 1835008
+                      }
+                    }
+                  ],
+                  "reason_code": "model_declared",
+                  "constraints": {},
+                  "request": {
+                    "inputs": {
+                      "text": {
+                        "support": "supported",
+                        "min_count": 1
+                      }
+                    },
+                    "required_any_of": [],
+                    "parameters": {}
+                  }
+                }
+              ],
+              "execution": {
+                "state": "unknown",
+                "scope": "worker",
+                "observed_at": "2026-12-13T06:59:00.037730Z"
+              }
+            },
+            "image_edit": {
+              "support": "supported",
+              "exposure": "enabled",
+              "reason_code": "model_declared",
+              "profiles": [
+                {
+                  "id": "image_to_image",
+                  "support": "supported",
+                  "required_inputs": [
+                    "text",
+                    "image"
+                  ],
+                  "outputs": [
+                    "image"
+                  ],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/images/edits",
+                      "exposure": "enabled",
+                      "request": {
+                        "inputs": {
+                          "text": {
+                            "support": "supported",
+                            "min_count": 1
+                          },
+                          "image": {
+                            "support": "supported",
+                            "min_count": 1,
+                            "max_count": 4
+                          },
+                          "mask_image": {
+                            "support": "supported",
+                            "min_count": 0,
+                            "max_count": 1
+                          },
+                          "reference_image": {
+                            "support": "supported",
+                            "min_count": 0,
+                            "max_count": 1
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "output_format": {
+                            "support": "supported",
+                            "type": "string"
+                          },
+                          "response_format": {
+                            "support": "supported",
+                            "type": "string",
+                            "enum": [
+                              "b64_json"
+                            ]
+                          },
+                          "stream": {
+                            "support": "supported",
+                            "type": "boolean",
+                            "enum": [
+                              false
+                            ]
+                          }
+                        },
+                        "mask": {
+                          "support": "supported",
+                          "source_role": "image",
+                          "max_source_count": 1,
+                          "white": "edit",
+                          "black": "preserve",
+                          "binarize_threshold": 0.5,
+                          "requires_same_size": true,
+                          "geometry": {
+                            "state": "unknown"
+                          },
+                          "source_resize": {
+                            "max_pixels": 1048576,
+                            "policy": "downscale_preserve_aspect_ratio"
+                          }
+                        },
+                        "max_output_pixels": 1835008
+                      }
+                    }
+                  ],
+                  "reason_code": "model_declared",
+                  "constraints": {},
+                  "request": {
+                    "inputs": {
+                      "text": {
+                        "support": "supported",
+                        "min_count": 1
+                      },
+                      "image": {
+                        "support": "supported",
+                        "min_count": 1,
+                        "max_count": 4
+                      },
+                      "mask_image": {
+                        "support": "supported",
+                        "min_count": 0,
+                        "max_count": 1
+                      },
+                      "reference_image": {
+                        "support": "supported",
+                        "min_count": 0,
+                        "max_count": 1
+                      }
+                    },
+                    "required_any_of": [],
+                    "parameters": {},
+                    "mask": {
+                      "support": "supported",
+                      "source_role": "image",
+                      "max_source_count": 1,
+                      "white": "edit",
+                      "black": "preserve",
+                      "binarize_threshold": 0.5,
+                      "requires_same_size": true,
+                      "geometry": {
+                        "state": "unknown"
+                      },
+                      "source_resize": {
+                        "max_pixels": 1048576,
+                        "policy": "downscale_preserve_aspect_ratio"
+                      }
+                    }
+                  }
+                }
+              ],
+              "execution": {
+                "state": "unknown",
+                "scope": "worker",
+                "observed_at": "2026-12-13T06:59:00.037730Z"
+              }
+            },
+            "video_generation": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "disabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "disabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "image_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "disabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "disabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "video_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "disabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "disabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unknown",
+                "scope": "worker",
+                "observed_at": "2026-12-13T06:59:00.037730Z"
+              }
+            },
+            "speech": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_speech",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "lyrics_to_music",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "caption_to_audio",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unknown",
+                "scope": "worker",
+                "observed_at": "2026-12-13T06:59:00.037730Z"
+              }
+            },
+            "audio_generation": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_audio",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/generate",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unknown",
+                "scope": "worker",
+                "observed_at": "2026-12-13T06:59:00.037730Z"
+              }
+            }
+          }
+        }
+      ],
+      "stages": [],
+      "routes": [
+        {
+          "transport": "http",
+          "method": "DELETE",
+          "path": "/v1/audio/voices/{name}",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "DELETE",
+          "path": "/v1/videos/{video_id}",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/audio/voices",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/models",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/omni/capabilities",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/realtime/sessions/{session_id}/status",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/videos",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/videos/{video_id}",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/videos/{video_id}/content",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/generate",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/speech",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/speech/batch",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/voices",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/chat/completions/batch",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/images/edits",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/images/generations",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/images/segmentations",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/omni/sleep",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/omni/wakeup",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions/{session_id}/close",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions/{session_id}/reset",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions/{session_id}/step",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/run",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/bodies",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/depth",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/segmentations",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/sync",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/audio/speech/stream",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/duplex",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/live/sessions",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/realtime",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/realtime/robot/openpi",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/realtime/video",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/video/chat/stream",
+          "exposure": "disabled"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/v1/images/edits",
+    "status": 200,
+    "request_fields": {
+      "prompt": "blue square",
+      "size": "64x64",
+      "output_format": "unrecognized"
+    },
+    "response": {
+      "created": 1797145140,
+      "data": [
+        {
+          "b64_json": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+Oeiiiv8Av4P5XCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/Z",
+          "url": null,
+          "revised_prompt": null
+        }
+      ],
+      "output_format": "jpeg",
+      "size": "64x64",
+      "cot_output": null,
+      "metrics": {
+        "stage_durations": null,
+        "peak_memory_mb": null
+      }
+    }
+  }
+]

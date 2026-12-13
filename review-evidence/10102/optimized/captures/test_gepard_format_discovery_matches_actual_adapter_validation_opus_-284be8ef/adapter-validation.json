@@ -1,0 +1,7 @@
+[
+  {
+    "input": "Hello from Gepard.",
+    "response_format": "opus",
+    "error": "Gepard does not support 'response_format'='opus'; native 22.05 kHz is not an Opus sample rate (8000, 12000, 16000, 24000, 48000)"
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "method": "POST",
+    "path": "/v1/images/edits",
+    "status": 400,
+    "request_fields": {
+      "prompt": "edit",
+      "size": "64x64",
+      "url": "http://private.example.com/image.png"
+    },
+    "response": {
+      "detail": "Failed to download image from URL http://private.example.com/image.png: Invalid image edit input: media URL must resolve to a public IP address."
+    }
+  }
+]

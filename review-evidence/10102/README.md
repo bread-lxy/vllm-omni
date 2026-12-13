@@ -1,72 +1,80 @@
 # S2 capability and image-input evidence
 
-Source: `e289a7526989775cc2162da315341fce236ab06c`.
-Target / comparison base: `f24dc8ba6d2d873b1b4c3b797d6df73a7c424c81`.
+Current source: `7472fb20be05dc595d4b41f45ff6bad928491991`.
+Previous source: `e289a7526989775cc2162da315341fce236ab06c`.
+Comparison/test baseline: `f24dc8ba6d2d873b1b4c3b797d6df73a7c424c81`.
+Review target: `883c8dcc7784553c6ed808c144f88a7441b2a33f`.
 
-These artifacts verify capability responses, image-input transport, validation
-and decoding. They use the repository's CPU/API engine fixtures. Images named
-`request-image.png` and `handler-*.png` show the actual supplied and decoded inputs;
-`fixture-response-*.png` is encoded fixture-engine output. They do not establish
-checkpoint generation quality. Model computation is unchanged by this PR.
+These artifacts verify capability responses, image-input handling, validation and
+encoding with the repository's CPU/API engine fixtures. `request-image.png` and
+`handler-*` contain actual supplied and decoded inputs; `fixture-response-*`
+contains encoded fixture output. They do not establish checkpoint output quality.
 
-## Results
+## Current candidate
 
-- Final affected suites: 2,997 passed, 16 failed, 1 existing xfail, 1 deselected.
-- All 16 failures reproduced on the unmodified target in the same CPU/offline
-  environment: ten attempted unavailable model-path resolution, and six required
-  a platform-specific worker class. Their failures remain recorded as failures.
-- Declaration/config/request-constraint follow-up: 1,166 passed.
-- Evidence capture reruns 57 cases with their original assertions. Each case has
-  the HTTP response and, where applicable, source images, handler inputs, download
-  requests and generation-call count. The capture manifest records environment,
-  source revision, case IDs and file hashes.
-- Official full-diff hooks pass except mypy: 48 diagnostics, all reproduced on the
-  target (49 there), with no added diagnostics. The two added declarations and
-  their regression file pass every applicable hook.
-- The comment-only cleanup preserves Python ASTs and type directives across all
-  25 affected files. The complete PR adds no explanatory Python comments.
+- [Committed regression](optimized/logs/optimized-committed-regression.log):
+  1,548 passed, 1 existing xfail across the seven affected files.
+- [Official checks](optimized/logs/optimized-hooks-final.log): all applicable
+  hooks pass for the eight files changed in the two optimization commits,
+  including mypy. Files outside that revision range retain the earlier results below.
+- [Format regressions before repair](optimized/logs/format-red.log): 11 failures,
+  13 passes on `e289a7526` with the new tests applied. Ten image cases reached
+  HTTP 200 and decoded correctly but contradicted the declared enum. Gepard
+  validation rejected Opus while discovery advertised it. After repair the 24
+  new cases and 38 existing Gepard cases pass (62 total).
+- [Metadata comparison](optimized/metadata-parity.json): all 107 registered
+  metadata entries serialize identically before/after consolidation. This checks
+  declarations and non-capability fields. Two route-mutation regressions verify
+  shared declarations remain unchanged after modifying one response.
+- [Fixture migration](optimized/mock-migration-parity.json): both files retain
+  their test logic after replacing direct unittest mocks with pytest's fixture.
+- [Current captures](optimized/captures/manifest.json): 81 passing cases include
+  the 24 format cases and the 57 earlier input/route cases. Image outputs are
+  decoded and saved with their actual PNG, JPEG or WebP extension. Gepard cases
+  include the unchanged adapter validation result.
 
-## Artifact guide
+## Preserved earlier results
 
-- [Capture manifest](captures/manifest.json): start with the six
-  `test_image_edit_transports_preserve_pixels` cases. URL, data URL and upload
-  inputs retain pixels, dimensions and the existing RGB/mask-channel behavior.
-- Private-address cases return 400 with zero outbound requests and zero engine
-  calls. Redirect cases contact only the original host. Size-limit cases cover
-  both Content-Length and streaming responses before remote-image decoding.
-- Capability captures include Flux2 Klein, ZImage, H3 task configurations,
-  Wan I2V, VACE and SeedVR2. They are real serialized application responses with
-  initialized-engine fixtures; generation is prohibited by the underlying tests.
-- [Final regression log](logs/final-regression.log) and
-  [target reproduction](logs/baseline-failures.log) preserve the failures.
-- [Type-check comparison](typecheck-comparison.json) compares path, diagnostic
-  and multiplicity; source line numbers are ignored because the diff shifts them.
-- `logs/red-loopback.log` records the initial four failing route regressions on
-  `d80a940fb` with the test patch applied, before the downloader repair.
+The root `logs/` and `captures/` describe `e289a7526`, before the two optimization
+commits. They have not been relabeled as executions on the current candidate.
 
-Log substitutions only replace local checkout and environment path prefixes with
-`<HEAD_CHECKOUT>`, `<BASE_CHECKOUT>`, `<VALIDATION_WORKSPACE>` and `<CPU_ENV_ROOT>`.
-Assertions, diagnostic messages and test results are unchanged.
+- Broader affected suites: 2,997 passed, 16 failed, 1 existing xfail, 1 deselected.
+  All 16 failures reproduce on unmodified `f24dc8ba6` in the same environment:
+  ten offline model-path failures and six platform-worker initialization failures.
+- Full-diff hooks pass except 48 mypy diagnostics, all reproduced on that baseline
+  (49 there). [Comparison](typecheck-comparison.json) retains every diagnostic.
+- Original 57 capture cases cover uploads, data URLs, four remote image roles,
+  allow-lists, private addresses, redirects, byte limits, pixels and mask channels;
+  Flux2 Klein/ZImage declarations; H3 task modes; Wan, VACE and SeedVR2 restrictions.
+- `logs/red-loopback.log` records the original downloader rejection regression
+  on `d80a940fb` with the new tests applied. `comment-semantics.json` records the
+  prior AST-preserving comment cleanup. The current comment audit remains empty.
 
 ## Reproduction
 
-Use the repository's test dependencies with Python 3.12.13, official vLLM 0.35.0
-CPU and PyTorch 2.14.0+cpu. The capture manifest contains the additional package
-versions. On this GPU-visible WSL host the runner replaces NVML's device count;
-the framework and Omni platform resolver remain the production modules.
+Use Python 3.12.13, official vLLM 0.35.0 CPU and PyTorch 2.14.0+cpu with the
+repository test dependencies. Capture manifests pin additional package versions.
+On this GPU-visible WSL host only NVML's device count is replaced for CPU selection.
+The framework, application, routes and input processors are real modules; model
+engines and HTTP/DNS transports use the existing test fixtures.
 
-From this evidence directory, with a clean source checkout at the revision above:
+From this evidence directory, with a clean source checkout at the current source:
 
 ```bash
 export VLLM_TARGET_DEVICE=cpu HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-mapfile -t suites < suites.txt
+mapfile -t suites < optimized/suites.txt
 python run_cpu_tests.py "$SOURCE_CHECKOUT" "${suites[@]}" -q -m cpu --tb=short
-python capture_evidence.py "$SOURCE_CHECKOUT" "$NEW_OUTPUT_DIRECTORY"
-
+python optimized/capture_evidence.py "$SOURCE_CHECKOUT" "$NEW_OUTPUT_DIRECTORY"
+python optimized/snapshot_metadata.py "$SOURCE_CHECKOUT" "$METADATA_OUTPUT"
+mapfile -t changed < optimized/hook-files.txt
 cd "$SOURCE_CHECKOUT"
-mapfile -t changed < <(git diff --no-renames --name-only --diff-filter=ACM f24dc8ba6 HEAD)
 pre-commit run --show-diff-on-failure --files "${changed[@]}"
 ```
 
-For the target reproduction, run the IDs in `baseline-failures.txt` against a
-clean checkout of `f24dc8ba6` using the same CPU runner and environment.
+For previous full-suite results, use `e289a7526` and root `suites.txt`. For baseline
+reproduction, use `f24dc8ba6` and `baseline-failures.txt` in the same environment.
+Metadata snapshots compare `4303f8294` and `7472fb20b` (the consolidation only).
+
+Logs replace only local checkout/environment path prefixes with `<HEAD_CHECKOUT>`,
+`<BASE_CHECKOUT>`, `<VALIDATION_WORKSPACE>` and `<CPU_ENV_ROOT>`. Results and
+diagnostics are unchanged. `artifact-index.json` covers the committed artifact bytes.

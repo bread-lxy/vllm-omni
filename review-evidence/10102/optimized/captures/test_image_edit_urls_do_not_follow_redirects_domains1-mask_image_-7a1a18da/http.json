@@ -1,0 +1,15 @@
+[
+  {
+    "method": "POST",
+    "path": "/v1/images/edits",
+    "status": 400,
+    "request_fields": {
+      "prompt": "edit",
+      "size": "64x64",
+      "mask_image": "https://media.example.com/redirect"
+    },
+    "response": {
+      "detail": "Failed to download image from URL https://media.example.com/redirect: Redirect response '302 Found' for url 'https://media.example.com/redirect'\nRedirect location: 'http://127.0.0.1/target'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302"
+    }
+  }
+]

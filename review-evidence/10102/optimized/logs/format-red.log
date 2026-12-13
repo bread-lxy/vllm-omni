@@ -1,0 +1,102 @@
+mode=tests
+args=tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation
+e289a7526989775cc2162da315341fce236ab06c
+<HEAD_CHECKOUT>/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+CPU test boundary: torch=2.14.0+cpu, vllm=0.35.0, vllm_platform=CpuPlatform, omni_platform=UnspecifiedOmniPlatform; only NVML device count is replaced by this runner.
+Running 24 items in this shard
+........FFFFFFFFFF.....F                                                 [100%]
+=================================== FAILURES ===================================
+_ test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/generations] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'PNG' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/generations]
+_ test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/edits] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'PNG' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/edits]
+_ test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/generations] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'JPEG' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/generations]
+_ test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/edits] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'JPEG' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/edits]
+_ test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/generations] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'WEBP' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/generations]
+_ test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/edits] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'WEBP' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/edits]
+_ test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/generations] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'jpg' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/generations]
+_ test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/edits] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'jpg' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/edits]
+_ test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/generations] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'unrecognized' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/generations]
+_ test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/edits] _
+tests/entrypoints/openai_api/test_image_server.py:95: in test_image_format_discovery_preserves_actual_route_inputs
+    assert output_format in constraint["enum"]
+E   AssertionError: assert 'unrecognized' in ['png', 'jpeg', 'webp']
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/edits]
+_____ test_gepard_format_discovery_matches_actual_adapter_validation[opus] _____
+tests/entrypoints/openai_api/test_serving_capabilities.py:158: in test_gepard_format_discovery_matches_actual_adapter_validation
+    assert (request.response_format in formats) == (error is None)
+E   assert ('opus' in ['wav', 'pcm', 'flac', 'mp3', 'opus']) == ("Gepard does not support 'response_format'='opus'; native 22.05 kHz is not an Opus sample rate (8000, 12000, 16000, 24000, 48000)" is None)
+E    +  where 'opus' = OpenAICreateSpeechRequest(input='Hello from Gepard.', model=None, voice=None, instructions=None, response_format='opus...text_lead=None, extra_params=None, temperature=None, repetition_penalty=None, word_timestamps=False, watermarking=True).response_format
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_gepard_format_discovery_matches_actual_adapter_validation[opus]
+=============================== warnings summary ===============================
+../../../../../../../../..<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+  <CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+vllm_omni/protocol/realtime/audio.py:17
+  <HEAD_CHECKOUT>/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+=========================== short test summary info ============================
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/generations]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/edits]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/generations]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/edits]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/generations]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/edits]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/generations]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/edits]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/generations]
+FAILED tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/edits]
+FAILED tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[opus]
+11 failed, 13 passed, 2 warnings in 17.68s

@@ -1,0 +1,22 @@
+mode=python
+args=<VALIDATION_WORKSPACE>/artifacts/omni-review-20261213/capture_evidence_optimized.py <HEAD_CHECKOUT> <VALIDATION_WORKSPACE>/artifacts/omni-review-20261213/captured-optimized
+7472fb20be05dc595d4b41f45ff6bad928491991
+<HEAD_CHECKOUT>/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+Running 81 items in this shard
+........................................................................ [ 88%]
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../../../../../../../../..<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+  <CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+vllm_omni/protocol/realtime/audio.py:17
+  <HEAD_CHECKOUT>/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+81 passed, 2 warnings in 23.78s

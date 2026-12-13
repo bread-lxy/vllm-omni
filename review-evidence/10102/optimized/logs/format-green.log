@@ -1,0 +1,22 @@
+mode=tests
+args=tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation tests/entrypoints/openai_api/test_gepard_tts_adapter.py
+e289a7526989775cc2162da315341fce236ab06c
+<HEAD_CHECKOUT>/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+CPU test boundary: torch=2.14.0+cpu, vllm=0.35.0, vllm_platform=CpuPlatform, omni_platform=UnspecifiedOmniPlatform; only NVML device count is replaced by this runner.
+Running 62 items in this shard
+..............................................................           [100%]
+=============================== warnings summary ===============================
+../../../../../../../../..<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+  <CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+vllm_omni/protocol/realtime/audio.py:17
+  <HEAD_CHECKOUT>/vllm_omni/protocol/realtime/audio.py:17: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    from audioop import alaw2lin, lin2alaw, lin2ulaw, ulaw2lin
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+62 passed, 2 warnings in 12.90s

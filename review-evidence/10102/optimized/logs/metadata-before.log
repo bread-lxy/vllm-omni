@@ -1,0 +1,8 @@
+mode=python
+args=<VALIDATION_WORKSPACE>/artifacts/omni-review-20261213/snapshot_metadata.py <HEAD_CHECKOUT> <VALIDATION_WORKSPACE>/artifacts/omni-review-20261213/metadata-before.json
+e289a7526989775cc2162da315341fce236ab06c
+<HEAD_CHECKOUT>/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+Serialized 107 registry entries

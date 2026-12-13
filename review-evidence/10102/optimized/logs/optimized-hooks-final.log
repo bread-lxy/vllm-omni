@@ -1,0 +1,28 @@
+mode=hooks
+args=vllm_omni/entrypoints/openai/serving_capabilities.py vllm_omni/entrypoints/openai/tts_adapters/gepard.py vllm_omni/diffusion/model_metadata.py tests/entrypoints/openai_api/test_image_server.py tests/entrypoints/openai_api/test_serving_capabilities.py tests/entrypoints/openai_api/test_request_capabilities.py tests/diffusion/test_startup_serving_metadata.py docs/serving/capabilities.md
+7472fb20be05dc595d4b41f45ff6bad928491991
+check yaml.........................................................(no files to check)Skipped
+debug statements (python)..............................................................Passed
+fix end of files.......................................................................Passed
+mixed line ending......................................................................Passed
+trim trailing whitespace...............................................................Passed
+ruff check.............................................................................Passed
+ruff format............................................................................Passed
+typos..................................................................................Passed
+Lint GitHub Actions workflow files.................................(no files to check)Skipped
+markdownlint-cli2......................................................................Passed
+Run mypy for Python 3.10...............................................................Passed
+Ensure test files have CI marks (no direct SKU or bare platform).......................Passed
+Ratchet TTS per-model branches out of serving_speech.py............(no files to check)Skipped
+- hook id: check-tts-adapter-migration
+Lint shell scripts.................................................(no files to check)Skipped
+Check SPDX headers.....................................................................Passed
+Check forbidden imports................................................................Passed
+Prevent new torch.cuda API calls.......................................................Passed
+Validate Buildkite Pipelines.......................................(no files to check)Skipped
+Suggestion.............................................................................Passed
+- hook id: suggestion
+- duration: 0s
+
+To bypass all the pre-commit hooks, add --no-verify to git commit. To skip a specific hook, prefix the commit command with SKIP=<hook-id>.
+

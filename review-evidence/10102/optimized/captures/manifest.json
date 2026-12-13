@@ -1,0 +1,730 @@
+{
+  "repository": "vllm-project/vllm-omni",
+  "revision": "7472fb20be05dc595d4b41f45ff6bad928491991",
+  "target": "f24dc8ba6d2d873b1b4c3b797d6df73a7c424c81",
+  "python": "3.12.13",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.14.0+cpu",
+    "vllm": "0.35.0+cpu",
+    "fastapi": "0.136.3",
+    "httpx": "0.28.1",
+    "pillow": "13.0.0",
+    "pytest": "9.1.1"
+  },
+  "boundary": "CPU/API tests with repository engine fixtures; HTTP and DNS controlled at the transport boundary; no checkpoint inference",
+  "image_meaning": "request-image and handler-* are input processing evidence; fixture-response-* is encoded fixture-engine output, not model output",
+  "exit_code": 0,
+  "cases": [
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[None-png-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_generations_-3e129bfa",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[None-png-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_edits_-37ce3e90",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[png-png-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_generations_-ccae05d7",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[png-png-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_edits_-84da7b71",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[jpeg-jpeg-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_generations_-7dc855ad",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[jpeg-jpeg-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_edits_-cf01bde0",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[webp-webp-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_generations_-1e0e5b03",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[webp-webp-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_edits_-b88cba8a",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_generations_-03ca85fc",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[PNG-png-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_edits_-4adcc8c9",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_generations_-c7a0cece",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[JPEG-jpeg-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_edits_-4f5f127d",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_generations_-fc86edc6",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[WEBP-webp-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_edits_-dbbefdc5",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_generations_-eaa3ae0f",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[jpg-jpg-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_edits_-cdebd342",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/generations]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_generations_-9db30e0b",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_format_discovery_preserves_actual_route_inputs[unrecognized-jpeg-/v1/images/edits]",
+      "directory": "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_edits_-c94b692f",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[None]",
+      "directory": "test_gepard_format_discovery_matches_actual_adapter_validation_None_-dd3364a0",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[wav]",
+      "directory": "test_gepard_format_discovery_matches_actual_adapter_validation_wav_-7f672976",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[pcm]",
+      "directory": "test_gepard_format_discovery_matches_actual_adapter_validation_pcm_-377fc213",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[flac]",
+      "directory": "test_gepard_format_discovery_matches_actual_adapter_validation_flac_-0f050a65",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[mp3]",
+      "directory": "test_gepard_format_discovery_matches_actual_adapter_validation_mp3_-43076067",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_gepard_format_discovery_matches_actual_adapter_validation[opus]",
+      "directory": "test_gepard_format_discovery_matches_actual_adapter_validation_opus_-284be8ef",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_transports_preserve_pixels[False-url]",
+      "directory": "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_transports_preserve_pixels[False-data]",
+      "directory": "test_image_edit_transports_preserve_pixels_False-data_-f48b407d",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_transports_preserve_pixels[False-upload]",
+      "directory": "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_transports_preserve_pixels[True-url]",
+      "directory": "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_transports_preserve_pixels[True-data]",
+      "directory": "test_image_edit_transports_preserve_pixels_True-data_-93a267de",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_transports_preserve_pixels[True-upload]",
+      "directory": "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147",
+      "result": "passed",
+      "engine_generate_calls": 1
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[localhost-url]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_localhost-url_-5571b3dc",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[localhost-url[]]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_localhost-url_-8f7e956f",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[localhost-mask_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_localhost-mask_image_-fdd65429",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[localhost-reference_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_localhost-reference_image_-653eefc5",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[127.0.0.1-url]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-fb3d1df7",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[127.0.0.1-url[]]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-a7a37d51",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[127.0.0.1-mask_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-mask_image_-c30d8b68",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[127.0.0.1-reference_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-reference_image_-5a01d6aa",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[::1-url]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_1-url_-97c7867b",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[::1-url[]]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_1-url_-7745f77a",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[::1-mask_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_1-mask_image_-37dbcaba",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[::1-reference_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_1-reference_image_-b0080d7b",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[10.0.0.1-url]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-88245d44",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[10.0.0.1-url[]]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-70c662d9",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[10.0.0.1-mask_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-mask_image_-431f6c10",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[10.0.0.1-reference_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-reference_image_-7674405f",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[private.example.com-url]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-b77f2cfd",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[private.example.com-url[]]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-8ac6b21b",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[private.example.com-mask_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_private.example.com-mask_image_-eeaf0e53",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_rejects_private_addresses_before_download[private.example.com-reference_image]",
+      "directory": "test_image_edit_rejects_private_addresses_before_download_private.example.com-reference_image_-d3ef35c1",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[None-url]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_None-url_-bdb79b25",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[None-url[]]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_None-url_-9afcbc2b",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[None-mask_image]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_None-mask_image_-de491403",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[None-reference_image]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_None-reference_image_-e39ee475",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[domains1-url]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_domains1-url_-27a8bcf5",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[domains1-url[]]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_domains1-url_-183c0a18",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[domains1-mask_image]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_domains1-mask_image_-7a1a18da",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_urls_do_not_follow_redirects[domains1-reference_image]",
+      "directory": "test_image_edit_urls_do_not_follow_redirects_domains1-reference_image_-65fbfc2f",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/image.png-url]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-1147bd6a",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/image.png-url[]]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-105ef05e",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/image.png-mask_image]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_image.png-mask_image_-f370542b",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/image.png-reference_image]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_image.png-reference_image_-53d01d0d",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/stream-url]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-7d9604dd",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/stream-url[]]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-710f507a",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/stream-mask_image]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_stream-mask_image_-36d100e1",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_image_server.py::test_image_edit_bounds_every_remote_role_before_decode[/stream-reference_image]",
+      "directory": "test_image_edit_bounds_every_remote_role_before_decode_stream-reference_image_-de1ce7a1",
+      "result": "passed",
+      "engine_generate_calls": 0
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_image_request_contract_preserves_model_and_route_facts[Flux2KleinPipeline-4]",
+      "directory": "test_image_request_contract_preserves_model_and_route_facts_Flux2KleinPipeline-4_-bbc8aadb",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_image_request_contract_preserves_model_and_route_facts[ZImagePipeline-1]",
+      "directory": "test_image_request_contract_preserves_model_and_route_facts_ZImagePipeline-1_-758e353a",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[False-None]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_False-None_-bf70f222",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[False-auto]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_False-auto_-35a1293f",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[False-t2va]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_False-t2va_-08ea3bf7",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[False-fl2va]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_False-fl2va_-4d8d8fda",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[False-ref2va]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_False-ref2va_-b01db9f1",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[True-None]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_True-None_-20f491c3",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[True-auto]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_True-auto_-16933dec",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[True-t2va]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_True-t2va_-745f6cd3",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[True-fl2va]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_True-fl2va_-8bd4a9c0",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_h3_http_discovery_retains_known_edit_fields[True-ref2va]",
+      "directory": "test_h3_http_discovery_retains_known_edit_fields_True-ref2va_-1b05838a",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_video_http_discovery_uses_real_handler_edit_gate[WanImageToVideoPipeline-image_to_video-supported]",
+      "directory": "test_video_http_discovery_uses_real_handler_edit_gate_WanImageToVideoPipeline-image_to_video-support-d3ced052",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_video_http_discovery_uses_real_handler_edit_gate[WanVACEPipeline-image_to_video-unsupported]",
+      "directory": "test_video_http_discovery_uses_real_handler_edit_gate_WanVACEPipeline-image_to_video-unsupported_-d9ddd388",
+      "result": "passed",
+      "engine_generate_calls": null
+    },
+    {
+      "nodeid": "tests/entrypoints/openai_api/test_serving_capabilities.py::test_video_http_discovery_uses_real_handler_edit_gate[SeedVR2Pipeline-video_to_video-None]",
+      "directory": "test_video_http_discovery_uses_real_handler_edit_gate_SeedVR2Pipeline-video_to_video-None_-57ec4e3b",
+      "result": "passed",
+      "engine_generate_calls": null
+    }
+  ],
+  "files": {
+    "test_gepard_format_discovery_matches_actual_adapter_validation_None_-dd3364a0/adapter-validation.json": "927ef4c77d924ca403da2c7bb8bf86fcbb355d40023bb7a5da8356554ae04d4f",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_None_-dd3364a0/http.json": "bf83d2cead412b0233ccc1e8f9a7b3e41e090badd0ad3680a255ae99a63d4044",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_flac_-0f050a65/adapter-validation.json": "319d171c21aac22ffefde36003220b17726c4bce4acbea4e195be877fa6bbf6a",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_flac_-0f050a65/http.json": "4b59d5b52be78c8577ca54bae58092383c546817eb094ac2ed0c35b50bdc5cba",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_mp3_-43076067/adapter-validation.json": "f6e2e5b42bde5519d7f05aeeb53a6eb4bf5e9febf30eed77ec081317fb541f97",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_mp3_-43076067/http.json": "c8832ff628c976ac1f0337fcf707df59a25926caa332a598da34c5924a3eff44",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_opus_-284be8ef/adapter-validation.json": "60abd2b8393e7343c76e68260bede8a236951759a5108e29247f459c7c54540d",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_opus_-284be8ef/http.json": "11e96475cbeb0c9fef4c579a1d32bd86b40541e21533900f68180cc7431e67e7",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_pcm_-377fc213/adapter-validation.json": "1ea9ac45a03386ffa6d8d1e1e05b88d7189ea988264c5f9609f07358b476e1de",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_pcm_-377fc213/http.json": "6a04df468a87f79b0311a721ab1fdf2bdcedbec20ef86e118ce14f7457b782f0",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_wav_-7f672976/adapter-validation.json": "927ef4c77d924ca403da2c7bb8bf86fcbb355d40023bb7a5da8356554ae04d4f",
+    "test_gepard_format_discovery_matches_actual_adapter_validation_wav_-7f672976/http.json": "f1aea45c340c4a749bc9b5ec3286458c18edc13dfa8114853c2fc2a96a2a6196",
+    "test_h3_http_discovery_retains_known_edit_fields_False-None_-bf70f222/http.json": "ed08df41eec7068961e5498cc6496cdf19d0bfdea07eb90799f0c2104b71ada3",
+    "test_h3_http_discovery_retains_known_edit_fields_False-auto_-35a1293f/http.json": "73d69cc91c04bab37468aee6a57237712c47595530cebb8635374e98e0fc131e",
+    "test_h3_http_discovery_retains_known_edit_fields_False-fl2va_-4d8d8fda/http.json": "c05311c456552ea10c8131b682d2b3c65273fc517531dff5c309f285a79b873b",
+    "test_h3_http_discovery_retains_known_edit_fields_False-ref2va_-b01db9f1/http.json": "c09759f4acaa492e035f2b6e0c3b1be9e53b01cdcb26bc8219303cf4fb97d5a4",
+    "test_h3_http_discovery_retains_known_edit_fields_False-t2va_-08ea3bf7/http.json": "abbf2efbb8eb0795ce6ed207095a3ed0ea435ac5da75023cab6fc19369a1345a",
+    "test_h3_http_discovery_retains_known_edit_fields_True-None_-20f491c3/http.json": "2209435fe0392e877bf3576014436c043f78a3fd20b1a44b72ac4b7aee8f4bc3",
+    "test_h3_http_discovery_retains_known_edit_fields_True-auto_-16933dec/http.json": "88c292d55581c69fbfdbc65079e1140a9ba219bb11113f3a6a887d115dcc9e62",
+    "test_h3_http_discovery_retains_known_edit_fields_True-fl2va_-8bd4a9c0/http.json": "d07ad20d2f68948d29e9ee507469100e372c9868bd391663d15ac7c9a426da62",
+    "test_h3_http_discovery_retains_known_edit_fields_True-ref2va_-1b05838a/http.json": "41c8dccc02cc52a4c848c2b83acf49392cd96b64dcea10a7011f2de281908fea",
+    "test_h3_http_discovery_retains_known_edit_fields_True-t2va_-745f6cd3/http.json": "fb998202d790c82358f38cbc7523117c80ddeeba1ec011c1825fd05cc9c89334",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-mask_image_-f370542b/download-requests.json": "617332c35913b0a2523ec62551204036116fa5eb072021e229f355c7019d36de",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-mask_image_-f370542b/http.json": "c5b3fef6ec5fd97e7424fc9cadca26f15b798a74a5957a832a9f6172ac732381",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-mask_image_-f370542b/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-reference_image_-53d01d0d/download-requests.json": "617332c35913b0a2523ec62551204036116fa5eb072021e229f355c7019d36de",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-reference_image_-53d01d0d/http.json": "1b6f2c1b0c32330d93b1fe37049a3cd5758799aca5578219bbb9b1fcc51392ac",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-reference_image_-53d01d0d/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-105ef05e/download-requests.json": "617332c35913b0a2523ec62551204036116fa5eb072021e229f355c7019d36de",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-105ef05e/http.json": "47434f6a8262f54bd0c04f80516a31718e7330127e0f0c62ae49852def465de9",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-105ef05e/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-1147bd6a/download-requests.json": "617332c35913b0a2523ec62551204036116fa5eb072021e229f355c7019d36de",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-1147bd6a/http.json": "2a7734ad81b2f1c9241b6b897ef8398253fa15e6b7ae0a8d1617bb3551c401a6",
+    "test_image_edit_bounds_every_remote_role_before_decode_image.png-url_-1147bd6a/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-mask_image_-36d100e1/download-requests.json": "03e33654e9bb99e267c265a8ed47d99f720f5ae95c36dca4a2ab75b2e573c818",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-mask_image_-36d100e1/http.json": "9e646b71e63cf81bc7166c12c820305720660e9b8c341933e2ed88de4b3485d4",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-mask_image_-36d100e1/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-reference_image_-de1ce7a1/download-requests.json": "03e33654e9bb99e267c265a8ed47d99f720f5ae95c36dca4a2ab75b2e573c818",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-reference_image_-de1ce7a1/http.json": "c331c60b4536d0fc08b05c454b58f74ee1530ef54b9a33ba9d998739a99e2302",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-reference_image_-de1ce7a1/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-710f507a/download-requests.json": "03e33654e9bb99e267c265a8ed47d99f720f5ae95c36dca4a2ab75b2e573c818",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-710f507a/http.json": "bdeb7b416e8e65cf431941792d6092bf37403eae48f06742ddfd0ece54255d5b",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-710f507a/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-7d9604dd/download-requests.json": "03e33654e9bb99e267c265a8ed47d99f720f5ae95c36dca4a2ab75b2e573c818",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-7d9604dd/http.json": "1739de0766e026a3bcb78e73a07adf4d93d392511a3cf1e783ab675c51072d73",
+    "test_image_edit_bounds_every_remote_role_before_decode_stream-url_-7d9604dd/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_1-mask_image_-37dbcaba/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_1-mask_image_-37dbcaba/http.json": "08e1a1b98204e171f89009fa5d6569bf7f51b3bc80f444c8a0d22ced0d9a2126",
+    "test_image_edit_rejects_private_addresses_before_download_1-mask_image_-37dbcaba/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_1-reference_image_-b0080d7b/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_1-reference_image_-b0080d7b/http.json": "fafc941f80dd09c395f6ec495799b91cabf5b59148372758a7f9f25d77731460",
+    "test_image_edit_rejects_private_addresses_before_download_1-reference_image_-b0080d7b/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_1-url_-7745f77a/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_1-url_-7745f77a/http.json": "52f827c47c39ec51d762cbed412194fa8eadfe87930e37219bfef4d5d297df0f",
+    "test_image_edit_rejects_private_addresses_before_download_1-url_-7745f77a/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_1-url_-97c7867b/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_1-url_-97c7867b/http.json": "3a2bb1459310c082730f655e38a569ab058df054597ba162d50f264e98196d7f",
+    "test_image_edit_rejects_private_addresses_before_download_1-url_-97c7867b/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-mask_image_-431f6c10/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-mask_image_-431f6c10/http.json": "ffcc492e6f34093e9845c3c61cba02e5afd81aefe46053612d1afe8262a6d7d2",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-mask_image_-431f6c10/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-reference_image_-7674405f/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-reference_image_-7674405f/http.json": "ec5384fb8cc7b6b1f71645507935b7633d5ccc739843e20f9b039ce8418d95e1",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-reference_image_-7674405f/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-70c662d9/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-70c662d9/http.json": "460a1e79dd0568e6a139315ab5093859b3c83c161470b1b8eb7c5448c52299b9",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-70c662d9/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-88245d44/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-88245d44/http.json": "93a7d8f09afc0643d2db888dc17053a8c3e9e8b3086d752160a7f58d73210396",
+    "test_image_edit_rejects_private_addresses_before_download_10.0.0.1-url_-88245d44/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-mask_image_-c30d8b68/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-mask_image_-c30d8b68/http.json": "d3e17663ab91a93ca8a89b5a004e593db37f8f8c652bfe929a3ea704b663092d",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-mask_image_-c30d8b68/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-reference_image_-5a01d6aa/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-reference_image_-5a01d6aa/http.json": "c6bf30dfde2345185b3ac12d65a140001fbd2848ce01586ff73a05bb7b05176a",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-reference_image_-5a01d6aa/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-a7a37d51/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-a7a37d51/http.json": "202d23f29188b82e5306e8c3fecc5f15d03ddacc825487f97a2875c8e42689ce",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-a7a37d51/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-fb3d1df7/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-fb3d1df7/http.json": "2e065d69ca16fbd32b695c3e3beae698f068890f03411ec128c4b56b9bc5dfd7",
+    "test_image_edit_rejects_private_addresses_before_download_127.0.0.1-url_-fb3d1df7/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-mask_image_-fdd65429/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-mask_image_-fdd65429/http.json": "151c4261539bb954f28133716aa2ef6bda3ef900de195e9e1f27bc374c8e3f92",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-mask_image_-fdd65429/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-reference_image_-653eefc5/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-reference_image_-653eefc5/http.json": "b166339f7d53117194edcd1bd82f8a83d51dc02155d8032370d27d859fc566a0",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-reference_image_-653eefc5/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-url_-5571b3dc/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-url_-5571b3dc/http.json": "5c0985e7bd6865d8c08f027c725c027cac8db35b371be914de285570b16c92d8",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-url_-5571b3dc/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-url_-8f7e956f/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-url_-8f7e956f/http.json": "0b5f6681c45a3ebfacadf8e2d4925726fe2a6941909f59a8ffc931e5fc1255e8",
+    "test_image_edit_rejects_private_addresses_before_download_localhost-url_-8f7e956f/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-mask_image_-eeaf0e53/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-mask_image_-eeaf0e53/http.json": "67ab514adcccfff39136485c76007484860b910e4a170f6724e25d413128eb73",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-mask_image_-eeaf0e53/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-reference_image_-d3ef35c1/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-reference_image_-d3ef35c1/http.json": "9bf5236d523792c46d4bbd0ee905529767dab00b8547ec5f0209b7809f302a13",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-reference_image_-d3ef35c1/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-8ac6b21b/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-8ac6b21b/http.json": "d109b40a9893495776ba0b54acabcea5a5656cc00e15c46570201a579f1fcb45",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-8ac6b21b/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-b77f2cfd/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-b77f2cfd/http.json": "16a087aabffde82864fa04a8e297691df3bc5307c462b980aa91b79ea011b9b1",
+    "test_image_edit_rejects_private_addresses_before_download_private.example.com-url_-b77f2cfd/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/fixture-response-0-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/handler-image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/handler-mask_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/handler-reference_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/http.json": "1168ad6c38e3bf8c693f51b012a829faa102e449027e20376463f424b2dbd6ff",
+    "test_image_edit_transports_preserve_pixels_False-data_-f48b407d/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/fixture-response-0-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/handler-image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/handler-mask_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/handler-reference_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/http.json": "1a13bb12b1f79f2f1affd4ecb9de2c76d07d5e8e7775c6b2e3c9228e94bcc91a",
+    "test_image_edit_transports_preserve_pixels_False-upload_-5db7e99b/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/download-requests.json": "2d51fb1d82d6a9e06e7b2d97338c886d25547aa147055b501e3cf57e918a3157",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/fixture-response-0-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/handler-image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/handler-mask_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/handler-reference_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/http.json": "5dd1caa2686409649282395205f7ad5e9becbfd58a8fb97e6ec9a970d1b30b75",
+    "test_image_edit_transports_preserve_pixels_False-url_-5c0ef176/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/fixture-response-0-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/handler-image-0.png": "99f5c3623d4e6dcc90ef98fa648fcea0968ee45d56a3d478b995f0ef1aeac8ef",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/handler-mask_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/handler-reference_image-0.png": "99f5c3623d4e6dcc90ef98fa648fcea0968ee45d56a3d478b995f0ef1aeac8ef",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/http.json": "6c5c41915530934ec859af2f9f1a5b6d1a972fa155593eaa191bc79048331e54",
+    "test_image_edit_transports_preserve_pixels_True-data_-93a267de/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/download-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/fixture-response-0-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/handler-image-0.png": "99f5c3623d4e6dcc90ef98fa648fcea0968ee45d56a3d478b995f0ef1aeac8ef",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/handler-mask_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/handler-reference_image-0.png": "99f5c3623d4e6dcc90ef98fa648fcea0968ee45d56a3d478b995f0ef1aeac8ef",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/http.json": "3c90f67762482e3eef5f33439efeee6391e96a73fe051bb4fd1c2c8dc3a541d3",
+    "test_image_edit_transports_preserve_pixels_True-upload_-3ac5d147/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/download-requests.json": "2d51fb1d82d6a9e06e7b2d97338c886d25547aa147055b501e3cf57e918a3157",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/fixture-response-0-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/handler-image-0.png": "99f5c3623d4e6dcc90ef98fa648fcea0968ee45d56a3d478b995f0ef1aeac8ef",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/handler-mask_image-0.png": "1ba2806eccad1c8f2da3ae27b0fec854e9cb3d0bb3281afbdd66614550d029b7",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/handler-reference_image-0.png": "99f5c3623d4e6dcc90ef98fa648fcea0968ee45d56a3d478b995f0ef1aeac8ef",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/http.json": "faf314d2daef1ec839969cded2d06fb9461aff0074a34c5aab93572e59c968ea",
+    "test_image_edit_transports_preserve_pixels_True-url_-5b63c0d5/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_None-mask_image_-de491403/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_None-mask_image_-de491403/http.json": "be93bc310ffa60917ea948268a6a3fa41d7d8e57db41e1e104ccdfb95f0d6937",
+    "test_image_edit_urls_do_not_follow_redirects_None-mask_image_-de491403/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_None-reference_image_-e39ee475/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_None-reference_image_-e39ee475/http.json": "239725951752f64e3070a2fced65d7f9db5d61aaf78dafe9e26e6d92d224a017",
+    "test_image_edit_urls_do_not_follow_redirects_None-reference_image_-e39ee475/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_None-url_-9afcbc2b/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_None-url_-9afcbc2b/http.json": "64b310fe64bee3b5ac62e709d20988279190ee4fc464edff289d83362d71a816",
+    "test_image_edit_urls_do_not_follow_redirects_None-url_-9afcbc2b/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_None-url_-bdb79b25/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_None-url_-bdb79b25/http.json": "ffc9e220e22098d759c1434445f3a5f1782c49e9e6e72d7410d97b52519d24a6",
+    "test_image_edit_urls_do_not_follow_redirects_None-url_-bdb79b25/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-mask_image_-7a1a18da/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-mask_image_-7a1a18da/http.json": "be93bc310ffa60917ea948268a6a3fa41d7d8e57db41e1e104ccdfb95f0d6937",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-mask_image_-7a1a18da/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-reference_image_-65fbfc2f/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-reference_image_-65fbfc2f/http.json": "239725951752f64e3070a2fced65d7f9db5d61aaf78dafe9e26e6d92d224a017",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-reference_image_-65fbfc2f/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-url_-183c0a18/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-url_-183c0a18/http.json": "64b310fe64bee3b5ac62e709d20988279190ee4fc464edff289d83362d71a816",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-url_-183c0a18/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-url_-27a8bcf5/download-requests.json": "99eef237d58f2a34a726885775b42b2b66cd3c3f6d465f87e6042b7add127016",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-url_-27a8bcf5/http.json": "ffc9e220e22098d759c1434445f3a5f1782c49e9e6e72d7410d97b52519d24a6",
+    "test_image_edit_urls_do_not_follow_redirects_domains1-url_-27a8bcf5/request-image.png": "cc66ae2531034917e3aa22e2fbe7c901d9961946d23b7246a7df8ee3c7aa284f",
+    "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_edits_-4f5f127d/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_edits_-4f5f127d/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_edits_-4f5f127d/http.json": "0c76480c0e3f66ef239161a339d70fd7d5d2c6471a45c4732b8110f9a0c72fb2",
+    "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_generations_-c7a0cece/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_JPEG-jpeg-_v1_images_generations_-c7a0cece/http.json": "ed5c2cb0fd89c92549b5fdaddc68928128fb17b30cc2c19073efcc4be4119bb3",
+    "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_edits_-37ce3e90/fixture-response-1-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_edits_-37ce3e90/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_edits_-37ce3e90/http.json": "41fd514da49ccb7b277d2e7f6b023687beb186c7e5dcf545eaaa0755f88833c9",
+    "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_generations_-3e129bfa/fixture-response-1-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_format_discovery_preserves_actual_route_inputs_None-png-_v1_images_generations_-3e129bfa/http.json": "cd6db904159eb98c71f1763da7224570121a6016eafde7d62b55a2d791e9ab86",
+    "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_edits_-4adcc8c9/fixture-response-1-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_edits_-4adcc8c9/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_edits_-4adcc8c9/http.json": "24fc6df7cd30896418b59af56a41de3b2e3197ef8ecd01c48fe03e42744d4e85",
+    "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_generations_-03ca85fc/fixture-response-1-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_format_discovery_preserves_actual_route_inputs_PNG-png-_v1_images_generations_-03ca85fc/http.json": "55c0bc00811584525920037ab33df2aa387d81475ff603a4a8f96e5af8d271b5",
+    "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_edits_-dbbefdc5/fixture-response-1-0.webp": "7272fc832730f6f5ec94cc6b7bbf959a1be803796640db3f0dc98a3a0e90fa58",
+    "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_edits_-dbbefdc5/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_edits_-dbbefdc5/http.json": "a3a367336e8e045910666137248fe61adc75f1a1801e63bd1cfc8290d753af57",
+    "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_generations_-fc86edc6/fixture-response-1-0.webp": "7272fc832730f6f5ec94cc6b7bbf959a1be803796640db3f0dc98a3a0e90fa58",
+    "test_image_format_discovery_preserves_actual_route_inputs_WEBP-webp-_v1_images_generations_-fc86edc6/http.json": "98aee0eabd37aa22d8ba97e904665f0bb5bc9b3d578617b0dcf2250360fce828",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_edits_-cf01bde0/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_edits_-cf01bde0/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_edits_-cf01bde0/http.json": "0d0df284ee8a140640e05f963b8ccdfcb2d548582960ae6176772fbed64bc738",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_generations_-7dc855ad/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpeg-jpeg-_v1_images_generations_-7dc855ad/http.json": "e1083905f522391eeac34527cab41fb9165ec2b50e7f79fab7526a21d080b546",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_edits_-cdebd342/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_edits_-cdebd342/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_edits_-cdebd342/http.json": "7edeaae41e533ad84b8d615742de34a85c6d81358cece99ca768410f2edb224f",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_generations_-eaa3ae0f/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_jpg-jpg-_v1_images_generations_-eaa3ae0f/http.json": "bb01a6bf7e37afc0c4eaa9a929d99281d349f12236045915c7741ce88384f90c",
+    "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_edits_-84da7b71/fixture-response-1-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_edits_-84da7b71/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_edits_-84da7b71/http.json": "e5a75c0f95e2bb17cf4cedd69d4dba20ec81ad3824cfd0f0579c98ae6d0861f3",
+    "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_generations_-ccae05d7/fixture-response-1-0.png": "177585352272e9098abc0b63667b3a120bfd619a624aef6d8ba961bcedc92d41",
+    "test_image_format_discovery_preserves_actual_route_inputs_png-png-_v1_images_generations_-ccae05d7/http.json": "d3809b327f6c804ee2af14b7a7d2d42e28e77073e6e6ed9129e76a1a0c57cd81",
+    "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_edits_-c94b692f/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_edits_-c94b692f/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_edits_-c94b692f/http.json": "0d8f84dfbfec5d1ab748b1d44d133521ea9e3705f8cf1f73509f509956847ad9",
+    "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_generations_-9db30e0b/fixture-response-1-0.jpg": "1e7e1d27b83bef819cda3d37da2b4303ad1787d0c7ae6dbf711efe3b23a26d26",
+    "test_image_format_discovery_preserves_actual_route_inputs_unrecognized-jpeg-_v1_images_generations_-9db30e0b/http.json": "4856e5ce2fbb052eb7095ba344442f9caf18d1e2a9c1fa03a2841d6abb52c630",
+    "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_edits_-b88cba8a/fixture-response-1-0.webp": "7272fc832730f6f5ec94cc6b7bbf959a1be803796640db3f0dc98a3a0e90fa58",
+    "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_edits_-b88cba8a/handler-image-0.png": "9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d",
+    "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_edits_-b88cba8a/http.json": "0501b9b54c4484348f4b5c4ca5126948655198153e8d5893bea564e45d4bd5a4",
+    "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_generations_-1e0e5b03/fixture-response-1-0.webp": "7272fc832730f6f5ec94cc6b7bbf959a1be803796640db3f0dc98a3a0e90fa58",
+    "test_image_format_discovery_preserves_actual_route_inputs_webp-webp-_v1_images_generations_-1e0e5b03/http.json": "f863f73b428343a342d042a090c698ddef3f229dde79a53cacf85a316a711fc3",
+    "test_image_request_contract_preserves_model_and_route_facts_Flux2KleinPipeline-4_-bbc8aadb/http.json": "2132d1ca767e62123e4edf97e0c732710bd0780850dc80abbbb9a998f02ea239",
+    "test_image_request_contract_preserves_model_and_route_facts_ZImagePipeline-1_-758e353a/http.json": "ab0a8b5959d24ebb80d43e86e2f2286074edfc0e71fd433ca3f5cf6c32e76b94",
+    "test_video_http_discovery_uses_real_handler_edit_gate_SeedVR2Pipeline-video_to_video-None_-57ec4e3b/http.json": "3633fa739d9129ce30f43839f0a9ed1bb218d81308d985bd4082d79302f365ca",
+    "test_video_http_discovery_uses_real_handler_edit_gate_WanImageToVideoPipeline-image_to_video-support-d3ced052/http.json": "8c42877e23c971044a9236887c334b60c7aefdb13a5a06d45f6cee6156b4f696",
+    "test_video_http_discovery_uses_real_handler_edit_gate_WanVACEPipeline-image_to_video-unsupported_-d9ddd388/http.json": "c78dcee65ea5470ee09f9262edc332569348fee2f46ac58dd0121526458d496b"
+  }
+}
