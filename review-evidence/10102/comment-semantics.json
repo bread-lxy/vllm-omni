@@ -1,0 +1,32 @@
+{
+  "before": "79c1ccfeac81e0085a52b7236711a7b00360dd63",
+  "after": "0b468ebdbfed831696501c20beb5652a0926fdfa",
+  "files": [
+    "tests/config/test_serving_capabilities.py",
+    "tests/diffusion/diffusion_backend/test_diffusers_backend.py",
+    "tests/diffusion/test_startup_serving_metadata.py",
+    "tests/engine/test_single_stage_mode.py",
+    "tests/entrypoints/openai_api/test_image_server.py",
+    "tests/entrypoints/openai_api/test_request_capabilities.py",
+    "tests/entrypoints/openai_api/test_serving_capabilities.py",
+    "tests/entrypoints/openai_api/test_video_server.py",
+    "tests/entrypoints/test_async_omni_pause_sleep_routing.py",
+    "vllm_omni/config/stage_config.py",
+    "vllm_omni/diffusion/capability_resolvers.py",
+    "vllm_omni/diffusion/model_metadata.py",
+    "vllm_omni/engine/omni_engine_base.py",
+    "vllm_omni/entrypoints/openai/api_server.py",
+    "vllm_omni/entrypoints/openai/images/helpers.py",
+    "vllm_omni/entrypoints/openai/serving_capabilities.py",
+    "vllm_omni/entrypoints/openai/serving_policy.py",
+    "vllm_omni/entrypoints/openai/tts_adapters/covo_audio.py",
+    "vllm_omni/entrypoints/openai/tts_adapters/qwen3_tts.py",
+    "vllm_omni/entrypoints/openai/tts_adapters/step_audio2.py",
+    "vllm_omni/entrypoints/openai/tts_adapters/voxtral.py",
+    "vllm_omni/model_executor/models/confucius4_tts/pipeline.py",
+    "vllm_omni/model_executor/models/lance/pipeline.py",
+    "vllm_omni/request_capabilities.py",
+    "vllm_omni/serving_capabilities.py"
+  ],
+  "python_ast_unchanged": true
+}

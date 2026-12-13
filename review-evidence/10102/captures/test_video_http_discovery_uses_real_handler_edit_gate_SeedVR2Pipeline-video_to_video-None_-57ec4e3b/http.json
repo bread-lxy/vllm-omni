@@ -1,0 +1,1192 @@
+[
+  {
+    "method": "GET",
+    "path": "/v1/omni/capabilities",
+    "status": 200,
+    "request_fields": null,
+    "response": {
+      "object": "omni.capabilities",
+      "schema_version": 1,
+      "observed_at": "2026-12-13T02:19:26.673760Z",
+      "models": [
+        {
+          "id": "public-primary",
+          "stage_ids": [
+            "0"
+          ],
+          "operations": {
+            "chat": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "image_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "audio_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "image_generation": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_image",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/images/generations",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "image_edit": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "image_to_image",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/images/edits",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "video_generation": {
+              "support": "supported",
+              "exposure": "enabled",
+              "reason_code": "model_declared",
+              "profiles": [
+                {
+                  "id": "text_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "enabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "image_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "enabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "video_to_video",
+                  "support": "supported",
+                  "required_inputs": [
+                    "video"
+                  ],
+                  "outputs": [
+                    "video"
+                  ],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "enabled",
+                      "request": {
+                        "inputs": {
+                          "video": {
+                            "support": "supported",
+                            "min_count": 1
+                          },
+                          "last_frame": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "source_video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "video_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "num_frames": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "fps": {
+                            "support": "supported",
+                            "type": "number",
+                            "minimum": 1.0
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "enabled",
+                      "request": {
+                        "inputs": {
+                          "video": {
+                            "support": "supported",
+                            "min_count": 1
+                          },
+                          "last_frame": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "source_video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "video_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "num_frames": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "fps": {
+                            "support": "supported",
+                            "type": "number",
+                            "minimum": 1.0
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "disabled",
+                      "request": {
+                        "inputs": {
+                          "video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "last_frame": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "source_video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "video_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "num_frames": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "fps": {
+                            "support": "supported",
+                            "type": "number",
+                            "minimum": 1.0
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "reason_code": "model_declared",
+                  "constraints": {},
+                  "request": {
+                    "inputs": {
+                      "video": {
+                        "support": "supported",
+                        "min_count": 1
+                      }
+                    },
+                    "required_any_of": [],
+                    "parameters": {}
+                  }
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "speech": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_speech",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "lyrics_to_music",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "caption_to_audio",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "audio_generation": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_audio",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/generate",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            }
+          }
+        },
+        {
+          "id": "public-alias",
+          "stage_ids": [
+            "0"
+          ],
+          "operations": {
+            "chat": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "image_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "audio_response",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/chat/completions",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "image_generation": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_image",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/images/generations",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "image_edit": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "image_to_image",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/images/edits",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "video_generation": {
+              "support": "supported",
+              "exposure": "enabled",
+              "reason_code": "model_declared",
+              "profiles": [
+                {
+                  "id": "text_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "enabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "image_to_video",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "enabled"
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "enabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "video_to_video",
+                  "support": "supported",
+                  "required_inputs": [
+                    "video"
+                  ],
+                  "outputs": [
+                    "video"
+                  ],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos",
+                      "exposure": "enabled",
+                      "request": {
+                        "inputs": {
+                          "video": {
+                            "support": "supported",
+                            "min_count": 1
+                          },
+                          "last_frame": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "source_video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "video_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "num_frames": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "fps": {
+                            "support": "supported",
+                            "type": "number",
+                            "minimum": 1.0
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/videos/sync",
+                      "exposure": "enabled",
+                      "request": {
+                        "inputs": {
+                          "video": {
+                            "support": "supported",
+                            "min_count": 1
+                          },
+                          "last_frame": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "source_video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "video_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "num_frames": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "fps": {
+                            "support": "supported",
+                            "type": "number",
+                            "minimum": 1.0
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "transport": "websocket",
+                      "method": "WEBSOCKET",
+                      "path": "/v1/realtime/video",
+                      "exposure": "disabled",
+                      "request": {
+                        "inputs": {
+                          "video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "last_frame": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "source_video": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "video_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          },
+                          "audio_noise_mask": {
+                            "support": "unsupported",
+                            "max_count": 0
+                          }
+                        },
+                        "required_any_of": [],
+                        "parameters": {
+                          "width": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "height": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "num_frames": {
+                            "support": "supported",
+                            "type": "integer",
+                            "minimum": 1.0
+                          },
+                          "fps": {
+                            "support": "supported",
+                            "type": "number",
+                            "minimum": 1.0
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "reason_code": "model_declared",
+                  "constraints": {},
+                  "request": {
+                    "inputs": {
+                      "video": {
+                        "support": "supported",
+                        "min_count": 1
+                      }
+                    },
+                    "required_any_of": [],
+                    "parameters": {}
+                  }
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "speech": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_speech",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "lyrics_to_music",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                },
+                {
+                  "id": "caption_to_audio",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/speech",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            },
+            "audio_generation": {
+              "support": "unsupported",
+              "exposure": "disabled",
+              "reason_code": "model_not_supported",
+              "profiles": [
+                {
+                  "id": "text_to_audio",
+                  "support": "unsupported",
+                  "required_inputs": [],
+                  "outputs": [],
+                  "routes": [
+                    {
+                      "transport": "http",
+                      "method": "POST",
+                      "path": "/v1/audio/generate",
+                      "exposure": "disabled"
+                    }
+                  ],
+                  "reason_code": "model_not_supported",
+                  "constraints": {}
+                }
+              ],
+              "execution": {
+                "state": "unpaused",
+                "scope": "deployment",
+                "observed_at": "2026-12-13T02:19:26.673760Z"
+              }
+            }
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "0",
+          "type": "diffusion",
+          "depends_on": []
+        }
+      ],
+      "routes": [
+        {
+          "transport": "http",
+          "method": "DELETE",
+          "path": "/v1/audio/voices/{name}",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "DELETE",
+          "path": "/v1/videos/{video_id}",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/audio/voices",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/models",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/omni/capabilities",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/realtime/sessions/{session_id}/status",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/videos",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/videos/{video_id}",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "GET",
+          "path": "/v1/videos/{video_id}/content",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/generate",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/speech",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/speech/batch",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/audio/voices",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/chat/completions/batch",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/decisions",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/images/edits",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/images/generations",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/images/segmentations",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/omni/sleep",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/omni/wakeup",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions/{session_id}/close",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions/{session_id}/reset",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/realtime/sessions/{session_id}/step",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/run",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/systemone",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/bodies",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/depth",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/segmentations",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "http",
+          "method": "POST",
+          "path": "/v1/videos/sync",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/audio/speech/stream",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/duplex",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/live/sessions",
+          "exposure": "unknown"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/realtime",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/realtime/robot/openpi",
+          "exposure": "disabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/realtime/video",
+          "exposure": "enabled"
+        },
+        {
+          "transport": "websocket",
+          "method": "WEBSOCKET",
+          "path": "/v1/video/chat/stream",
+          "exposure": "disabled"
+        }
+      ]
+    }
+  }
+]

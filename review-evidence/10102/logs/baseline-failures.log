@@ -1,0 +1,611 @@
+mode=tests
+args=tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_load_cleans_materialized_directory[loader] tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_load_cleans_materialized_directory[post_load] tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_load_cleans_materialized_directory[to] tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_reload_preserves_live_pipeline_directory tests/diffusion/diffusion_backend/test_diffusers_backend.py::test_diffusers_rejects_sparse_method_during_construction[default] tests/diffusion/diffusion_backend/test_diffusers_backend.py::test_diffusers_rejects_sparse_method_during_construction[self] tests/diffusion/diffusion_backend/test_diffusers_backend.py::test_diffusers_rejects_sparse_method_during_construction[minimax_h3.dit] tests/engine/test_async_omni_engine_stage_init.py::test_build_vllm_config_forwards_text_watermark_config[text-True-expected0] tests/engine/test_async_omni_engine_stage_init.py::test_build_vllm_config_forwards_text_watermark_config[audio-True-None] tests/engine/test_async_omni_engine_stage_init.py::test_build_vllm_config_upgrades_inc_quant_config_in_place tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_frontend_only_head_plans_every_replica_remote tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_stage_id_without_master_plans_only_that_stage tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_stage_id_without_master_ignores_inactive_stage_device_layout tests/engine/test_single_stage_mode.py::TestSingleStageInitialization::test_prepare_stage_plans_splits_only_local_device_pool[0,1-1-expected_devices0] tests/engine/test_single_stage_mode.py::TestSingleStageInitialization::test_prepare_stage_plans_splits_only_local_device_pool[0,1,2,3-2-expected_devices1] tests/engine/test_single_stage_mode.py::TestSingleStageInitialization::test_prepare_stage_plans_splits_only_local_device_pool[0-1-expected_devices2]
+f24dc8ba6d2d873b1b4c3b797d6df73a7c424c81
+<BASE_CHECKOUT>/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+CPU test boundary: torch=2.14.0+cpu, vllm=0.35.0, vllm_platform=CpuPlatform, omni_platform=UnspecifiedOmniPlatform; only NVML device count is replaced by this runner.
+Running 16 items in this shard
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+_ TestDDUFCompatibility.test_failed_load_cleans_materialized_directory[loader] _
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:878: in test_failed_load_cleans_materialized_directory
+    od_config=_make_od_config(model=str(tmp_path), diffusers_load_kwargs={"dduf_file": archive_path.name}),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_failed_load_cleans_materialized_directory[loader]
+_ TestDDUFCompatibility.test_failed_load_cleans_materialized_directory[post_load] _
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:878: in test_failed_load_cleans_materialized_directory
+    od_config=_make_od_config(model=str(tmp_path), diffusers_load_kwargs={"dduf_file": archive_path.name}),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_failed_load_cleans_materialized_directory[post_load]
+___ TestDDUFCompatibility.test_failed_load_cleans_materialized_directory[to] ___
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:878: in test_failed_load_cleans_materialized_directory
+    od_config=_make_od_config(model=str(tmp_path), diffusers_load_kwargs={"dduf_file": archive_path.name}),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_failed_load_cleans_materialized_directory[to]
+__ TestDDUFCompatibility.test_failed_reload_preserves_live_pipeline_directory __
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:893: in test_failed_reload_preserves_live_pipeline_directory
+    od_config=_make_od_config(model=str(tmp_path), diffusers_load_kwargs={"dduf_file": "missing.dduf"}),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_failed_reload_preserves_live_pipeline_directory
+______ test_diffusers_rejects_sparse_method_during_construction[default] _______
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:1066: in test_diffusers_rejects_sparse_method_during_construction
+    DiffusersAdapterPipeline(od_config=_make_od_config(diffusion_attention_config=config))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_diffusers_rejects_sparse_method_during_construction[default]
+________ test_diffusers_rejects_sparse_method_during_construction[self] ________
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:1066: in test_diffusers_rejects_sparse_method_during_construction
+    DiffusersAdapterPipeline(od_config=_make_od_config(diffusion_attention_config=config))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_diffusers_rejects_sparse_method_during_construction[self]
+___ test_diffusers_rejects_sparse_method_during_construction[minimax_h3.dit] ___
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:1066: in test_diffusers_rejects_sparse_method_during_construction
+    DiffusersAdapterPipeline(od_config=_make_od_config(diffusion_attention_config=config))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/diffusion/diffusion_backend/test_diffusers_backend.py:37: in _make_od_config
+    od_config = OmniDiffusionConfig(
+<string>:136: in __init__
+    ???
+vllm_omni/diffusion/data.py:1787: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_diffusers_rejects_sparse_method_during_construction[minimax_h3.dit]
+__ test_build_vllm_config_forwards_text_watermark_config[text-True-expected0] __
+tests/engine/test_async_omni_engine_stage_init.py:248: in test_build_vllm_config_forwards_text_watermark_config
+    build_vllm_config(
+vllm_omni/engine/stage_init_utils.py:1657: in build_vllm_config
+    omni_engine_args = OmniEngineArgs(**filtered_engine_args_dict)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:391: in __init__
+    ???
+vllm_omni/engine/arg_utils.py:552: in __post_init__
+    super().__post_init__()
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/engine/arg_utils.py:939: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_build_vllm_config_forwards_text_watermark_config[text-True-expected0]
+____ test_build_vllm_config_forwards_text_watermark_config[audio-True-None] ____
+tests/engine/test_async_omni_engine_stage_init.py:248: in test_build_vllm_config_forwards_text_watermark_config
+    build_vllm_config(
+vllm_omni/engine/stage_init_utils.py:1657: in build_vllm_config
+    omni_engine_args = OmniEngineArgs(**filtered_engine_args_dict)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:391: in __init__
+    ???
+vllm_omni/engine/arg_utils.py:552: in __post_init__
+    super().__post_init__()
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/engine/arg_utils.py:939: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_build_vllm_config_forwards_text_watermark_config[audio-True-None]
+__________ test_build_vllm_config_upgrades_inc_quant_config_in_place ___________
+tests/engine/test_async_omni_engine_stage_init.py:282: in test_build_vllm_config_upgrades_inc_quant_config_in_place
+    vllm_config, executor_class = build_vllm_config(
+vllm_omni/engine/stage_init_utils.py:1657: in build_vllm_config
+    omni_engine_args = OmniEngineArgs(**filtered_engine_args_dict)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:391: in __init__
+    ???
+vllm_omni/engine/arg_utils.py:552: in __post_init__
+    super().__post_init__()
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/engine/arg_utils.py:939: in __post_init__
+    self.model = get_model_path(self.model, self.revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/vllm/transformers_utils/repo_utils.py:301: in get_model_path
+    return hf_api().snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/hf_api.py:6647: in snapshot_download
+    return snapshot_download(
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:276: in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py:382: in snapshot_download
+    raise LocalEntryNotFoundError(
+E   huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_build_vllm_config_upgrades_inc_quant_config_in_place
+_ TestSingleStageModeDetection.test_frontend_only_head_plans_every_replica_remote _
+tests/engine/test_single_stage_mode.py:496: in test_frontend_only_head_plans_every_replica_remote
+    with pytest.raises(RuntimeError, match="stage plans captured"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'stage plans captured'
+E     Actual message: 'Orchestrator initialization failed: '
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_frontend_only_head_plans_every_replica_remote
+------------------------------ Captured log call -------------------------------
+WARNING  vllm.platforms.interface:interface.py:1485 Current platform cpu does not have 'device_name' attribute.
+ERROR    vllm_omni.engine.omni_engine_base:omni_engine_base.py:578 [OmniEngine] Orchestrator thread crashed
+Traceback (most recent call last):
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 339, in initialize
+    stage_plans = self._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 1674, in _prepare_stage_plans
+    stage_plans = super()._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 760, in _prepare_stage_plans
+    stage_plans = self._build_logical_stage_init_plans(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 972, in _build_logical_stage_init_plans
+    build_engine_args_dict_from_omni_stage_config(
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1526, in build_engine_args_dict_from_omni_stage_config
+    return _finalize_engine_args_dict(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1447, in _finalize_engine_args_dict
+    resolve_worker_cls(engine_args_dict)
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 409, in resolve_worker_cls
+    engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/platforms/interface.py", line 110, in get_omni_ar_worker_cls
+    raise NotImplementedError
+NotImplementedError
+_ TestSingleStageModeDetection.test_stage_id_without_master_plans_only_that_stage _
+tests/engine/test_single_stage_mode.py:517: in test_stage_id_without_master_plans_only_that_stage
+    with pytest.raises(RuntimeError, match="stage plans captured"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'stage plans captured'
+E     Actual message: 'Orchestrator initialization failed: '
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_stage_id_without_master_plans_only_that_stage
+------------------------------ Captured log call -------------------------------
+ERROR    vllm_omni.engine.omni_engine_base:omni_engine_base.py:578 [OmniEngine] Orchestrator thread crashed
+Traceback (most recent call last):
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 339, in initialize
+    stage_plans = self._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 760, in _prepare_stage_plans
+    stage_plans = self._build_logical_stage_init_plans(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 972, in _build_logical_stage_init_plans
+    build_engine_args_dict_from_omni_stage_config(
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1526, in build_engine_args_dict_from_omni_stage_config
+    return _finalize_engine_args_dict(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1447, in _finalize_engine_args_dict
+    resolve_worker_cls(engine_args_dict)
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 409, in resolve_worker_cls
+    engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/platforms/interface.py", line 110, in get_omni_ar_worker_cls
+    raise NotImplementedError
+NotImplementedError
+_ TestSingleStageModeDetection.test_stage_id_without_master_ignores_inactive_stage_device_layout _
+tests/engine/test_single_stage_mode.py:542: in test_stage_id_without_master_ignores_inactive_stage_device_layout
+    with pytest.raises(RuntimeError, match="stage plans captured"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'stage plans captured'
+E     Actual message: 'Orchestrator initialization failed: '
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_stage_id_without_master_ignores_inactive_stage_device_layout
+------------------------------ Captured log call -------------------------------
+ERROR    vllm_omni.engine.omni_engine_base:omni_engine_base.py:578 [OmniEngine] Orchestrator thread crashed
+Traceback (most recent call last):
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+    loop.run_until_complete(_run_orchestrator())
+  File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+    self._initialize_stages(stage_init_timeout)
+  File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+    self._runtime.initialize()
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 339, in initialize
+    stage_plans = self._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 760, in _prepare_stage_plans
+    stage_plans = self._build_logical_stage_init_plans(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 972, in _build_logical_stage_init_plans
+    build_engine_args_dict_from_omni_stage_config(
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1526, in build_engine_args_dict_from_omni_stage_config
+    return _finalize_engine_args_dict(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1447, in _finalize_engine_args_dict
+    resolve_worker_cls(engine_args_dict)
+  File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 409, in resolve_worker_cls
+    engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BASE_CHECKOUT>/vllm_omni/platforms/interface.py", line 110, in get_omni_ar_worker_cls
+    raise NotImplementedError
+NotImplementedError
+_ TestSingleStageInitialization.test_prepare_stage_plans_splits_only_local_device_pool[0,1-1-expected_devices0] _
+tests/engine/test_single_stage_mode.py:819: in test_prepare_stage_plans_splits_only_local_device_pool
+    plans = runtime._prepare_stage_plans()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:1674: in _prepare_stage_plans
+    stage_plans = super()._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:760: in _prepare_stage_plans
+    stage_plans = self._build_logical_stage_init_plans(
+vllm_omni/engine/stage_runtime.py:972: in _build_logical_stage_init_plans
+    build_engine_args_dict_from_omni_stage_config(
+vllm_omni/engine/stage_init_utils.py:1526: in build_engine_args_dict_from_omni_stage_config
+    return _finalize_engine_args_dict(
+vllm_omni/engine/stage_init_utils.py:1447: in _finalize_engine_args_dict
+    resolve_worker_cls(engine_args_dict)
+vllm_omni/engine/stage_init_utils.py:409: in resolve_worker_cls
+    engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/platforms/interface.py:110: in get_omni_ar_worker_cls
+    raise NotImplementedError
+E   NotImplementedError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_prepare_stage_plans_splits_only_local_device_pool[0,1-1-expected_devices0]
+_ TestSingleStageInitialization.test_prepare_stage_plans_splits_only_local_device_pool[0,1,2,3-2-expected_devices1] _
+tests/engine/test_single_stage_mode.py:819: in test_prepare_stage_plans_splits_only_local_device_pool
+    plans = runtime._prepare_stage_plans()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:1674: in _prepare_stage_plans
+    stage_plans = super()._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:760: in _prepare_stage_plans
+    stage_plans = self._build_logical_stage_init_plans(
+vllm_omni/engine/stage_runtime.py:972: in _build_logical_stage_init_plans
+    build_engine_args_dict_from_omni_stage_config(
+vllm_omni/engine/stage_init_utils.py:1526: in build_engine_args_dict_from_omni_stage_config
+    return _finalize_engine_args_dict(
+vllm_omni/engine/stage_init_utils.py:1447: in _finalize_engine_args_dict
+    resolve_worker_cls(engine_args_dict)
+vllm_omni/engine/stage_init_utils.py:409: in resolve_worker_cls
+    engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/platforms/interface.py:110: in get_omni_ar_worker_cls
+    raise NotImplementedError
+E   NotImplementedError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_prepare_stage_plans_splits_only_local_device_pool[0,1,2,3-2-expected_devices1]
+_ TestSingleStageInitialization.test_prepare_stage_plans_splits_only_local_device_pool[0-1-expected_devices2] _
+tests/engine/test_single_stage_mode.py:819: in test_prepare_stage_plans_splits_only_local_device_pool
+    plans = runtime._prepare_stage_plans()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:1674: in _prepare_stage_plans
+    stage_plans = super()._prepare_stage_plans()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/engine/stage_runtime.py:760: in _prepare_stage_plans
+    stage_plans = self._build_logical_stage_init_plans(
+vllm_omni/engine/stage_runtime.py:972: in _build_logical_stage_init_plans
+    build_engine_args_dict_from_omni_stage_config(
+vllm_omni/engine/stage_init_utils.py:1526: in build_engine_args_dict_from_omni_stage_config
+    return _finalize_engine_args_dict(
+vllm_omni/engine/stage_init_utils.py:1447: in _finalize_engine_args_dict
+    resolve_worker_cls(engine_args_dict)
+vllm_omni/engine/stage_init_utils.py:409: in resolve_worker_cls
+    engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vllm_omni/platforms/interface.py:110: in get_omni_ar_worker_cls
+    raise NotImplementedError
+E   NotImplementedError
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_prepare_stage_plans_splits_only_local_device_pool[0-1-expected_devices2]
+=============================== warnings summary ===============================
+../../../../../../../..<CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+  <CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/config/__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_frontend_only_head_plans_every_replica_remote
+  <CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread orchestrator
+  
+  Traceback (most recent call last):
+    File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+      loop.run_until_complete(_run_orchestrator())
+    File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+      return future.result()
+             ^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+      self._initialize_stages(stage_init_timeout)
+    File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+      self._runtime.initialize()
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 339, in initialize
+      stage_plans = self._prepare_stage_plans()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 1674, in _prepare_stage_plans
+      stage_plans = super()._prepare_stage_plans()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 760, in _prepare_stage_plans
+      stage_plans = self._build_logical_stage_init_plans(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 972, in _build_logical_stage_init_plans
+      build_engine_args_dict_from_omni_stage_config(
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1526, in build_engine_args_dict_from_omni_stage_config
+      return _finalize_engine_args_dict(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1447, in _finalize_engine_args_dict
+      resolve_worker_cls(engine_args_dict)
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 409, in resolve_worker_cls
+      engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/platforms/interface.py", line 110, in get_omni_ar_worker_cls
+      raise NotImplementedError
+  NotImplementedError
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_stage_id_without_master_plans_only_that_stage
+tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_stage_id_without_master_ignores_inactive_stage_device_layout
+  <CPU_ENV_ROOT>/venv-v035/lib/python3.12/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread orchestrator
+  
+  Traceback (most recent call last):
+    File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 572, in _bootstrap_orchestrator
+      loop.run_until_complete(_run_orchestrator())
+    File "<CPU_ENV_ROOT>/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+      return future.result()
+             ^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 537, in _run_orchestrator
+      self._initialize_stages(stage_init_timeout)
+    File "<BASE_CHECKOUT>/vllm_omni/engine/omni_engine_base.py", line 482, in _initialize_stages
+      self._runtime.initialize()
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 339, in initialize
+      stage_plans = self._prepare_stage_plans()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 760, in _prepare_stage_plans
+      stage_plans = self._build_logical_stage_init_plans(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_runtime.py", line 972, in _build_logical_stage_init_plans
+      build_engine_args_dict_from_omni_stage_config(
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1526, in build_engine_args_dict_from_omni_stage_config
+      return _finalize_engine_args_dict(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 1447, in _finalize_engine_args_dict
+      resolve_worker_cls(engine_args_dict)
+    File "<BASE_CHECKOUT>/vllm_omni/engine/stage_init_utils.py", line 409, in resolve_worker_cls
+      engine_args["worker_cls"] = current_omni_platform.get_omni_ar_worker_cls()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "<BASE_CHECKOUT>/vllm_omni/platforms/interface.py", line 110, in get_omni_ar_worker_cls
+      raise NotImplementedError
+  NotImplementedError
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+=========================== short test summary info ============================
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_load_cleans_materialized_directory[loader]
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_load_cleans_materialized_directory[post_load]
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_load_cleans_materialized_directory[to]
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::TestDDUFCompatibility::test_failed_reload_preserves_live_pipeline_directory
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::test_diffusers_rejects_sparse_method_during_construction[default]
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::test_diffusers_rejects_sparse_method_during_construction[self]
+FAILED tests/diffusion/diffusion_backend/test_diffusers_backend.py::test_diffusers_rejects_sparse_method_during_construction[minimax_h3.dit]
+FAILED tests/engine/test_async_omni_engine_stage_init.py::test_build_vllm_config_forwards_text_watermark_config[text-True-expected0]
+FAILED tests/engine/test_async_omni_engine_stage_init.py::test_build_vllm_config_forwards_text_watermark_config[audio-True-None]
+FAILED tests/engine/test_async_omni_engine_stage_init.py::test_build_vllm_config_upgrades_inc_quant_config_in_place
+FAILED tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_frontend_only_head_plans_every_replica_remote
+FAILED tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_stage_id_without_master_plans_only_that_stage
+FAILED tests/engine/test_single_stage_mode.py::TestSingleStageModeDetection::test_stage_id_without_master_ignores_inactive_stage_device_layout
+FAILED tests/engine/test_single_stage_mode.py::TestSingleStageInitialization::test_prepare_stage_plans_splits_only_local_device_pool[0,1-1-expected_devices0]
+FAILED tests/engine/test_single_stage_mode.py::TestSingleStageInitialization::test_prepare_stage_plans_splits_only_local_device_pool[0,1,2,3-2-expected_devices1]
+FAILED tests/engine/test_single_stage_mode.py::TestSingleStageInitialization::test_prepare_stage_plans_splits_only_local_device_pool[0-1-expected_devices2]
+16 failed, 4 warnings in 35.40s

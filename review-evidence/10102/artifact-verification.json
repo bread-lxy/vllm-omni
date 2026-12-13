@@ -1,0 +1,15 @@
+{
+  "source": "e289a7526989775cc2162da315341fce236ab06c",
+  "cases": 57,
+  "images": {
+    "('RGBA', (64, 64))": 54,
+    "('RGB', (64, 64))": 12
+  },
+  "responses": {
+    "('/v1/omni/capabilities', 200)": 15,
+    "('/v1/images/edits', 400)": 36,
+    "('/v1/images/edits', 200)": 6
+  },
+  "each_case_preserved": true,
+  "rejected_generation_calls": 0
+}
